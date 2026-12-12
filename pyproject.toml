@@ -1,0 +1,70 @@
+# Baysöz Labs <baysozlabs@proton.me>
+# SPDX-License-Identifier: MIT
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-syslogcanon"
+version = "0.1.0"
+description = "Offline RFC 5424/3164 syslog framing, parsing and log-injection conformance oracle — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+maintainers = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = [
+  "syslog",
+  "rfc5424",
+  "rfc3164",
+  "rfc6587",
+  "observability",
+  "logs",
+  "security",
+  "sarif",
+  "linter",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Logging",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.8", "semgrep>=1.90"]
+
+[project.scripts]
+syslogcanon = "baysoz_syslogcanon.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-syslogcanon"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-syslogcanon/issues"
+Security = "mailto:baysozlabs@proton.me"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_syslogcanon"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]

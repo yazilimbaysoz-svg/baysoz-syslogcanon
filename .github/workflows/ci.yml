@@ -1,0 +1,54 @@
+# Baysöz Labs <baysozlabs@proton.me>
+# SPDX-License-Identifier: MIT
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Tests, static analysis and security gates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          enable-cache: true
+
+      - name: Create virtual environment
+        run: uv venv --python 3.13
+
+      - name: Install project and tooling
+        run: |
+          uv pip install -e .
+          uv pip install pytest ruff semgrep
+
+      - name: Run tests
+        run: uv run pytest -q
+
+      - name: Ruff (E,F,W,S,B)
+        run: uv run ruff check --select E,F,W,S,B .
+
+      - name: Semgrep (p/default)
+        run: uv run semgrep --config p/default --error .
+
+      - name: Built-in adversarial corpus
+        run: uv run syslogcanon selftest
+
+      - name: Build sdist and wheel
+        run: uv build

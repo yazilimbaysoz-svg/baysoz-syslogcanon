@@ -1,0 +1,6 @@
+<34>1 2003-10-11T22:14:15.003Z mymachine.example.com su - ID47 - 'su root' failed
+<999>1 2024-01-01T00:00:00Z host app - - - out of range PRI
+<13>1 2024-01-01T00:00:00Z relay app - - - <13>1 2024-01-01T00:00:00Z origin app - - - nested
+<13>1 2024-01-01T00:00:00Z host app - - - [2Jterminal injection
+
+<13>1 2024-01-01T00:00:00Z host app - - - after empty line

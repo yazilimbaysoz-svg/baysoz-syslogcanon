@@ -1,0 +1,24 @@
+# Baysöz Labs <baysozlabs@proton.me>
+# Python build, test and editor artefacts.
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.semgrep_logs/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.idea/
+.vscode/
+.DS_Store
+*.sarif.tmp
